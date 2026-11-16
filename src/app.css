@@ -1,0 +1,276 @@
+/* The example's two screens: a landing page that takes a PDF, and a header with
+   the viewer filling the rest of the window.
+   The one rule the SDK needs is that the viewer's container has a height. */
+:root {
+  --brand: #2f6bff;
+  --brand-dark: #1f55e0;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: #f9fafb;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+/* The Kernstra mark, drawn here so every framework shows the same one. */
+.brand-mark {
+  display: inline-block;
+  flex: none;
+  width: 1.75em;
+  height: 1.75em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F6BFF'/%3E%3Crect x='6.5' y='7' width='4.6' height='18' rx='1' fill='%23fff'/%3E%3Crect x='11.9' y='7' width='1.6' height='18' fill='%23F5B942'/%3E%3Cpath d='M21 7h5.5l-6.29 9 6.29 9H21l-6.5-9z' fill='%23fff'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: underline;
+}
+
+/* The framework's logo; its image is set at the end of this file. */
+.framework-mark {
+  display: inline-block;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  background: center / contain no-repeat;
+}
+
+/* Landing page: shown until a PDF is chosen. */
+.landing {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+/* The two marks side by side: Kernstra and the framework. */
+.landing-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 22px;
+}
+
+.landing-lockup .brand-mark,
+.landing-lockup .framework-mark {
+  width: 56px;
+  height: 56px;
+}
+
+.landing-lockup .framework-mark {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: #fff;
+  background-size: 32px;
+}
+
+.landing .brand {
+  font-size: 18px;
+}
+
+.landing-framework {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e8efff;
+  color: var(--brand-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.landing h1 {
+  max-width: 18em;
+  margin: 8px 0 0;
+  font-size: clamp(26px, 5vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.landing-lead {
+  max-width: 34em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: min(100%, 520px);
+  margin-top: 8px;
+  padding: 40px 24px;
+  border: 2px dashed #c7d2fe;
+  border-radius: 16px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.dropzone:hover,
+.dropzone:focus-within,
+.dropzone[data-dragging='true'] {
+  border-color: var(--brand);
+  background: #f3f6ff;
+}
+
+/* The file input stays focusable for the keyboard; the dropzone is what shows. */
+.dropzone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dropzone strong {
+  font-size: 18px;
+}
+
+.dropzone span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.dropzone u {
+  color: var(--brand-dark);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+
+.landing-error {
+  max-width: 34em;
+  margin: 0;
+  color: #b42318;
+  font-size: 14px;
+}
+
+.landing-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.landing-links a {
+  color: var(--brand-dark);
+}
+
+/* Viewer page: the header above the viewer. */
+.app-header {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* The framework, after a divider. */
+.app-title > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-left: 0.4em;
+  padding-left: 0.8em;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.app-file {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-nav button {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.app-nav button:hover {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+
+/* The viewer's container: it takes the space the header leaves. */
+.viewer {
+  flex: 1;
+  min-height: 0;
+}
+
+/* `hidden` wins over the display values above (the plain TypeScript example toggles it). */
+[hidden] {
+  display: none !important;
+}
+
+/* The Svelte logo (from Simple Icons, CC0), shown beside the Kernstra mark. */
+.framework-mark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF3E00' d='M10.354 21.125a4.44 4.44 0 0 1-4.765-1.767 4.109 4.109 0 0 1-.703-3.107 3.898 3.898 0 0 1 .134-.522l.105-.321.287.21a7.21 7.21 0 0 0 2.186 1.092l.208.063-.02.208a1.253 1.253 0 0 0 .226.83 1.337 1.337 0 0 0 1.435.533 1.231 1.231 0 0 0 .343-.15l5.59-3.562a1.164 1.164 0 0 0 .524-.778 1.242 1.242 0 0 0-.211-.937 1.338 1.338 0 0 0-1.435-.533 1.23 1.23 0 0 0-.343.15l-2.133 1.36a4.078 4.078 0 0 1-1.135.499 4.44 4.44 0 0 1-4.765-1.766 4.108 4.108 0 0 1-.702-3.108 3.855 3.855 0 0 1 1.742-2.582l5.589-3.563a4.072 4.072 0 0 1 1.135-.499 4.44 4.44 0 0 1 4.765 1.767 4.109 4.109 0 0 1 .703 3.107 3.943 3.943 0 0 1-.134.522l-.105.321-.286-.21a7.204 7.204 0 0 0-2.187-1.093l-.208-.063.02-.207a1.255 1.255 0 0 0-.226-.831 1.337 1.337 0 0 0-1.435-.532 1.231 1.231 0 0 0-.343.15L8.62 9.368a1.162 1.162 0 0 0-.524.778 1.24 1.24 0 0 0 .211.937 1.338 1.338 0 0 0 1.435.533 1.235 1.235 0 0 0 .344-.151l2.132-1.36a4.067 4.067 0 0 1 1.135-.498 4.44 4.44 0 0 1 4.765 1.766 4.108 4.108 0 0 1 .702 3.108 3.857 3.857 0 0 1-1.742 2.583l-5.589 3.562a4.072 4.072 0 0 1-1.135.499m10.358-17.95C18.484-.015 14.082-.96 10.9 1.068L5.31 4.63a6.412 6.412 0 0 0-2.896 4.295 6.753 6.753 0 0 0 .666 4.336 6.43 6.43 0 0 0-.96 2.396 6.833 6.833 0 0 0 1.168 5.167c2.229 3.19 6.63 4.135 9.812 2.108l5.59-3.562a6.41 6.41 0 0 0 2.896-4.295 6.756 6.756 0 0 0-.665-4.336 6.429 6.429 0 0 0 .958-2.396 6.831 6.831 0 0 0-1.167-5.168Z'/%3E%3C/svg%3E");
+}
