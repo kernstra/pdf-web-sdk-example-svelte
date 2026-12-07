@@ -1,7 +1,7 @@
 {
   "name": "pdf-web-sdk-example-svelte",
-  "description": "Svelte 5 + Vite example for the Kernstra PDF Web SDK: view, annotate, edit and fill PDFs in the browser.",
-  "keywords": ["pdf", "pdf-viewer", "pdf-editor", "pdf-sdk", "pdf-annotation", "pdf-forms", "kernstra", "svelte", "svelte5", "vite", "typescript"],
+  "description": "Svelte 5 PDF viewer and editor example. View, edit text, annotate, fill in forms and sign PDFs in the browser with the Kernstra PDF Web SDK (@kernstra/pdf-web-sdk). Built with Svelte 5 (runes), Vite and TypeScript; documents never leave the browser.",
+  "keywords": ["pdf", "pdf-viewer", "pdf-editor", "pdf-sdk", "pdf-annotation", "pdf-forms", "pdf-signature", "pdf-document", "form-filling", "kernstra", "typescript", "example", "svelte", "svelte5", "svelte-pdf", "svelte-pdf-viewer", "vite", "javascript"],
   "homepage": "https://kernstra.com/web-sdk",
   "repository": { "type": "git", "url": "git+https://github.com/kernstra/pdf-web-sdk-example-svelte.git" },
   "bugs": { "url": "https://github.com/kernstra/pdf-web-sdk-example-svelte/issues", "email": "support@kernstra.com" },
